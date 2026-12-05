@@ -68,7 +68,7 @@ At `760px` and below, the outer padding disappears, the ribbon thickens to `6px`
 
 ## Accessibility, performance, and behavior
 
-Preserve semantic landmarks, the skip link, keyboard focus outlines, current-page navigation, meaningful labels, and responsive media. Links remain underlined. Hover behavior has keyboard equivalents. Pages and the masthead remain still on load and navigation. There are no click animations or page-entry animations. Existing reduced-motion handling, Turbo navigation, theme switching, copy controls, and offline support remain in place.
+Preserve semantic landmarks, the skip link, keyboard focus outlines, current-page navigation, meaningful labels, and responsive media. Links remain underlined. Hover behavior has keyboard equivalents. Pages and the masthead remain still on load. The one page animation is the Turbo navigation transition: the new page opens as a circle from the clicked link (its centre for keyboard activation) while the old page dims and sinks back slightly, over `420ms` with `--ease-out`. It uses the View Transitions API through Turbo's `view-transition` meta tag; back and forward visits keep the browser's default crossfade, and Turbo skips the transition under reduced motion and in browsers without the API. There are no other click or page-entry animations. Existing reduced-motion handling, Turbo navigation, theme switching, copy controls, and offline support remain in place.
 
 Core reading and navigation must work without JavaScript. Reuse existing assets and avoid additional font downloads, decorative imagery, cards, further shadows, or new dependencies. Print continues to remove navigation and page chrome and render a narrow reading column.
 

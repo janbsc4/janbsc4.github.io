@@ -1067,6 +1067,34 @@ ul.horizontal-list li a {
   display: none !important;
 }
 
+/* The old page sinks back a touch while the new one opens over it from the
+   clicked link. Coordinates come from turbo-config.js. */
+html[data-page-transition="bubble"]::view-transition-old(root) {
+  transform-origin: var(--page-transition-x) var(--page-transition-y);
+  animation: page-recede 420ms var(--ease-out) both;
+}
+
+html[data-page-transition="bubble"]::view-transition-new(root) {
+  animation: page-bubble 420ms var(--ease-out) both;
+}
+
+@keyframes page-recede {
+  to {
+    filter: brightness(0.9);
+    transform: scale(0.98);
+  }
+}
+
+@keyframes page-bubble {
+  from {
+    clip-path: circle(0 at var(--page-transition-x) var(--page-transition-y));
+  }
+
+  to {
+    clip-path: circle(var(--page-transition-radius) at var(--page-transition-x) var(--page-transition-y));
+  }
+}
+
 html.transition body,
 html.transition .site-shell,
 html.transition .site-header,

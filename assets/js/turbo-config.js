@@ -157,6 +157,48 @@ function initializeCodeCopy() {
 // copy clicks from the persistent document so restored buttons keep working.
 document.addEventListener('click', handleCodeCopy);
 
+// The next page grows out of the clicked link as a bubble. Turbo wraps the
+// render in a view transition (skipped under reduced motion); visits without
+// a click, such as back and forward, keep the browser's default crossfade.
+let pendingTransitionOrigin = null;
+
+function rememberTransitionOrigin(event) {
+  const { originalEvent } = event.detail;
+
+  // Keyboard activation reports no pointer position, so use the link itself.
+  if (originalEvent.detail > 0) {
+    pendingTransitionOrigin = { x: originalEvent.clientX, y: originalEvent.clientY };
+    return;
+  }
+
+  const rect = event.target.getBoundingClientRect();
+  pendingTransitionOrigin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
+function preparePageTransition(event) {
+  const root = document.documentElement;
+  const origin = event.detail.action === 'restore' ? null : pendingTransitionOrigin;
+  pendingTransitionOrigin = null;
+
+  if (!origin) {
+    delete root.dataset.pageTransition;
+    return;
+  }
+
+  const radius = Math.hypot(
+    Math.max(origin.x, window.innerWidth - origin.x),
+    Math.max(origin.y, window.innerHeight - origin.y)
+  );
+
+  root.style.setProperty('--page-transition-x', `${origin.x}px`);
+  root.style.setProperty('--page-transition-y', `${origin.y}px`);
+  root.style.setProperty('--page-transition-radius', `${radius}px`);
+  root.dataset.pageTransition = 'bubble';
+}
+
+document.addEventListener('turbo:click', rememberTransitionOrigin);
+document.addEventListener('turbo:visit', preparePageTransition);
+
 // Turbo replaces the body on every visit, so the body doubles as a marker
 // for whether the current render has been initialized. This keeps startup
 // working even when turbo:load is missed, such as when the Turbo CDN is
