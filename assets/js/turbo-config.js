@@ -7,7 +7,7 @@ let goatCounterLoadListenerAttached = false;
 function updateMetaThemeColor(theme) {
   const metaTag = document.querySelector('meta[name="theme-color"]');
   // Keep these colors synchronized with the palette tokens in site.css.
-  const color = theme === 'dark' ? '#1b1619' : '#F2A17D';
+  const color = theme === 'dark' ? '#1f1826' : '#F2A17D';
 
   if (metaTag) {
     metaTag.setAttribute('content', color);

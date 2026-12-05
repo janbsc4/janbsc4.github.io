@@ -27,18 +27,24 @@ Use semantic CSS tokens in components.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| Canvas | `#f2a17d` | `#1b1619` |
-| Surface | `#fffcf8` | `#231d21` |
-| Muted surface | `#f7e7d5` | `#33292f` |
-| Ink | `#302820` | `#f7ecdb` |
-| Muted ink | `#75604d` | `#cdbaa8` |
-| Accent / personal-name links | `#984423` | `#f3ab80` |
-| Violet accent | `#5f4c86` | `#c3aeea` |
-| Rule | `#d7bba0` | `#5e4851` |
-| Focus | `#5f4c86` | `#c3aeea` |
-| Media | `#f0deca` | `#1d181b` |
+| Canvas | `#f2a17d` | `#1f1826` |
+| Surface | `#fffaf6` | `#241c27` |
+| Muted surface | `#fbede6` | `#332836` |
+| Code surface | `#f5f0f9` | `#2a2235` |
+| Ink | `#2d2130` | `#f8ebe1` |
+| Muted ink | `#6d5566` | `#cbb6bf` |
+| Accent / personal-name links | `#ad3f34` | `#f4a58c` |
+| Link underline | `#eeb0a2` | `#80514f` |
+| Violet accent | `#5f4c86` | `#c4aeea` |
+| Selection | `#f9dc94` | `#6a4f28` |
+| Code string | `#8a5a12` | `#e6bd7c` |
+| Rule | `#ecd0c6` | `#4f3d4d` |
+| Focus | `#5f4c86` | `#c4aeea` |
+| Media | `#f6e6df` | `#201923` |
 
-The dark paper is plum-tinted so it sits on the aubergine backdrop. The violet accent is borrowed from the backdrop's corners and is used sparingly: eyebrows, post-kind labels, the focus ring, and as the far end of two-stop accent gradients (the current-page nav underline and the blockquote rule). Body links stay rust.
+Every colour is drawn from the v3 backdrop. The light paper is a faint peach and the ink an aubergine taken from the violet corners, so text reads warm-dark rather than brown. Links are the rose-coral band deepened to pass contrast, resting on a soft rose underline. Rules are blush lines from the salmon. The selection is the marigold crest. Code blocks sit on a cool lilac paper, the backdrop's lower band, with violet keywords, coral names and numbers, amber strings, and muted italic comments; inline code stays on the warm muted surface in coral. The dark theme dims each of these but keeps its hue: plum paper on an aubergine canvas, coral links, lilac accents, an amber selection. All text pairs meet 4.5:1 on the surfaces they sit on.
+
+The violet accent is used sparingly: eyebrows, post-kind labels, the focus ring, code keywords, and as the far end of two-stop accent gradients (the current-page nav underline and the blockquote rule). The ribbon repeats the backdrop's stops in order.
 
 Canvas values must stay synchronized in the pre-paint script, runtime theme code, and web manifest. Theme selection continues to follow the operating system unless the reader selects a preference.
 

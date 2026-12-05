@@ -26,35 +26,39 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --light-canvas: #f2a17d;
-  --light-surface: #fffcf8;
-  --light-surface-muted: #f7e7d5;
-  --light-ink: #302820;
-  --light-ink-muted: #75604d;
-  --light-accent: #984423;
+  --light-surface: #fffaf6;
+  --light-surface-muted: #fbede6;
+  --light-code-surface: #f5f0f9;
+  --light-code-string: #8a5a12;
+  --light-ink: #2d2130;
+  --light-ink-muted: #6d5566;
+  --light-accent: #ad3f34;
   --light-accent-violet: #5f4c86;
-  --light-person-name: #984423;
-  --light-link-line: #d1a792;
-  --light-selection: #f8d98c;
-  --light-rule: #d7bba0;
+  --light-person-name: #ad3f34;
+  --light-link-line: #eeb0a2;
+  --light-selection: #f9dc94;
+  --light-rule: #ecd0c6;
   --light-focus: #5f4c86;
-  --light-media: #f0deca;
-  --light-ribbon: linear-gradient(90deg, #c45a3e, #e9806f 22%, #f0b45c 46%, #e9806f 62%, #a98bc9 82%, #5f4c86);
+  --light-media: #f6e6df;
+  --light-ribbon: linear-gradient(90deg, #e9806f, #f2a17d 22%, #f9dc94 44%, #f2a17d 60%, #e595a4 72%, #a98bc9 84%, #5f4c86);
   --light-paper-shadow: 0 0 0 1px rgb(95 76 134 / 0.1), 0 28px 64px -32px rgb(63 40 98 / 0.55);
 
-  --dark-canvas: #1b1619;
-  --dark-surface: #231d21;
-  --dark-surface-muted: #33292f;
-  --dark-ink: #f7ecdb;
-  --dark-ink-muted: #cdbaa8;
-  --dark-accent: #f3ab80;
-  --dark-accent-violet: #c3aeea;
-  --dark-person-name: #f3ab80;
-  --dark-link-line: #815d4c;
-  --dark-selection: #6b5221;
-  --dark-rule: #5e4851;
-  --dark-focus: #c3aeea;
-  --dark-media: #1d181b;
-  --dark-ribbon: linear-gradient(90deg, #a2553f, #c26b52 24%, #c9925a 46%, #a2553f 64%, #7a62a8 84%, #54417c);
+  --dark-canvas: #1f1826;
+  --dark-surface: #241c27;
+  --dark-surface-muted: #332836;
+  --dark-code-surface: #2a2235;
+  --dark-code-string: #e6bd7c;
+  --dark-ink: #f8ebe1;
+  --dark-ink-muted: #cbb6bf;
+  --dark-accent: #f4a58c;
+  --dark-accent-violet: #c4aeea;
+  --dark-person-name: #f4a58c;
+  --dark-link-line: #80514f;
+  --dark-selection: #6a4f28;
+  --dark-rule: #4f3d4d;
+  --dark-focus: #c4aeea;
+  --dark-media: #201923;
+  --dark-ribbon: linear-gradient(90deg, #83443a, #b0604a 22%, #b8874f 44%, #a2553f 62%, #7a62a8 82%, #5c4880);
   --dark-paper-shadow: 0 0 0 1px rgb(195 174 234 / 0.08), 0 28px 64px -28px rgb(10 6 20 / 0.8);
 
   /* Keep canvas colors synchronized with the pre-paint and runtime theme scripts. */
@@ -66,6 +70,8 @@ html[data-theme="auto"] {
   --canvas: var(--light-canvas);
   --surface: var(--light-surface);
   --surface-muted: var(--light-surface-muted);
+  --code-surface: var(--light-code-surface);
+  --code-string: var(--light-code-string);
   --ink: var(--light-ink);
   --ink-muted: var(--light-ink-muted);
   --accent: var(--light-accent);
@@ -88,6 +94,8 @@ html[data-theme="dark"] {
   --canvas: var(--dark-canvas);
   --surface: var(--dark-surface);
   --surface-muted: var(--dark-surface-muted);
+  --code-surface: var(--dark-code-surface);
+  --code-string: var(--dark-code-string);
   --ink: var(--dark-ink);
   --ink-muted: var(--dark-ink-muted);
   --accent: var(--dark-accent);
@@ -111,6 +119,8 @@ html[data-theme="dark"] {
     --canvas: var(--dark-canvas);
     --surface: var(--dark-surface);
     --surface-muted: var(--dark-surface-muted);
+    --code-surface: var(--dark-code-surface);
+    --code-string: var(--dark-code-string);
     --ink: var(--dark-ink);
     --ink-muted: var(--dark-ink-muted);
     --accent: var(--dark-accent);
@@ -782,7 +792,7 @@ pre {
   padding: 1.15rem;
   overflow-x: auto;
   border: 1px solid var(--rule);
-  background: var(--surface-muted);
+  background: var(--code-surface);
 }
 
 p code,
@@ -798,6 +808,25 @@ li code {
 
 .highlight pre {
   padding-right: 3.5rem;
+}
+
+/* Rouge tokens, drawn from the backdrop: violet keywords, coral names and
+   numbers, amber strings, muted comments. */
+.highlight :is(.c, .c1, .cm, .cs, .cp, .ch, .cd) {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .nb, .bp) {
+  color: var(--accent-violet);
+}
+
+.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) {
+  color: var(--code-string);
+}
+
+.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .na, .nc, .nf, .nt, .nv) {
+  color: var(--accent);
 }
 
 .copy-code {
