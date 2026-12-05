@@ -1131,6 +1131,16 @@ html[data-page-transition]::view-transition-new(root) {
   }
 }
 
+/* On touch screens the spread starts a beat after the tap, once the page has
+   loaded, which feels late under a finger. Visits there swap in place; the
+   theme change, which is immediate, keeps its spread. */
+@media (hover: none) {
+  html:not([data-page-transition="theme"])::view-transition-old(root),
+  html:not([data-page-transition="theme"])::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 html.transition body,
 html.transition .site-shell,
 html.transition .site-header,
