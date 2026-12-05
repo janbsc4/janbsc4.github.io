@@ -59,9 +59,19 @@ function initializeTheme() {
     // view transitions, or under reduced motion, colours fade in place.
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (document.startViewTransition && !prefersReducedMotion) {
+      // The transition overlay takes hit testing from the page, so the toggle
+      // loses :hover until the pointer next moves. Hold the look until then.
+      const holdHover = button.matches(':hover');
+      button.classList.toggle('is-hovered', holdHover);
+
       setTransitionOrigin(centreOf(button), 'theme');
       document.startViewTransition(applyTheme).finished.finally(() => {
         setTransitionOrigin(null);
+        if (!holdHover) return;
+
+        document.addEventListener('pointermove', () => {
+          button.classList.remove('is-hovered');
+        }, { once: true });
       });
       return;
     }

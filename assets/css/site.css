@@ -479,7 +479,8 @@ mark,
   transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.theme-toggle.is-hovered {
   transform: rotate(8deg);
   background: var(--ink);
   color: var(--surface);
