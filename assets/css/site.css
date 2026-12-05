@@ -33,6 +33,7 @@
   --light-accent: #984423;
   --light-accent-violet: #5f4c86;
   --light-person-name: #984423;
+  --light-link-line: #d1a792;
   --light-selection: #f8d98c;
   --light-rule: #d7bba0;
   --light-focus: #5f4c86;
@@ -48,6 +49,7 @@
   --dark-accent: #f3ab80;
   --dark-accent-violet: #c3aeea;
   --dark-person-name: #f3ab80;
+  --dark-link-line: #815d4c;
   --dark-selection: #6b5221;
   --dark-rule: #5e4851;
   --dark-focus: #c3aeea;
@@ -69,6 +71,7 @@ html[data-theme="auto"] {
   --accent: var(--light-accent);
   --accent-violet: var(--light-accent-violet);
   --person-name: var(--light-person-name);
+  --link-line: var(--light-link-line);
   --selection: var(--light-selection);
   --rule: var(--light-rule);
   --focus: var(--light-focus);
@@ -90,6 +93,7 @@ html[data-theme="dark"] {
   --accent: var(--dark-accent);
   --accent-violet: var(--dark-accent-violet);
   --person-name: var(--dark-person-name);
+  --link-line: var(--dark-link-line);
   --selection: var(--dark-selection);
   --rule: var(--dark-rule);
   --focus: var(--dark-focus);
@@ -112,6 +116,7 @@ html[data-theme="dark"] {
     --accent: var(--dark-accent);
     --accent-violet: var(--dark-accent-violet);
     --person-name: var(--dark-person-name);
+    --link-line: var(--dark-link-line);
     --selection: var(--dark-selection);
     --rule: var(--dark-rule);
     --focus: var(--dark-focus);
@@ -224,16 +229,26 @@ body {
   transform: translateY(0);
 }
 
-a {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+/* Links rest on a soft underline and deepen it to full strength on hover or
+   focus: a colour change only, with no movement. */
+a,
+.post-list-item .title-text,
+.read-next__list .title-text {
+  text-decoration-line: underline;
+  text-decoration-color: var(--link-line);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
-  transition: color 180ms ease, text-decoration-thickness 180ms ease;
+  transition: color 180ms ease, text-decoration-color 220ms ease;
 }
 
-a:hover {
-  text-decoration-thickness: 0.16em;
+a {
+  color: var(--accent);
+}
+
+a:is(:hover, :focus-visible),
+.post-list-item:is(:hover, :focus-within) .title-text,
+.read-next__list a:is(:hover, :focus-visible) .title-text {
+  text-decoration-color: var(--accent);
 }
 
 a:focus-visible,
@@ -591,35 +606,14 @@ html[data-theme="dark"] .theme-toggle__rays {
 }
 
 .post-list-item > a {
-  position: relative;
-  padding-right: 1.5rem;
   color: var(--ink);
   font-size: clamp(1.12rem, 2.4vw, 1.35rem);
   line-height: 1.25;
   text-decoration: none;
-  transition: color 180ms ease, transform 180ms var(--ease-out);
 }
 
-.post-list-item > a::after {
-  position: absolute;
-  right: 0.25rem;
-  content: "→";
-  color: var(--accent);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 180ms ease, transform 180ms var(--ease-out);
-}
-
-.post-list-item:hover > a,
-.post-list-item:focus-within > a {
-  color: var(--accent);
-  transform: translateX(4px);
-}
-
-.post-list-item:hover > a::after,
-.post-list-item:focus-within > a::after {
-  opacity: 1;
-  transform: translateX(0);
+.post-list-item .title-text {
+  text-decoration-color: transparent;
 }
 
 .see-more {
@@ -904,10 +898,6 @@ li code {
   text-decoration: none;
 }
 
-.read-next__list a:hover {
-  color: var(--accent);
-}
-
 /* About and portfolio */
 .page-about .person-name-link {
   color: var(--person-name);
@@ -1125,10 +1115,6 @@ html.transition blockquote {
     padding: 1rem 0;
   }
 
-  .post-list-item > a {
-    padding-right: 1.25rem;
-  }
-
   .read-next__list {
     grid-template-columns: 1fr;
     gap: 1.25rem;
@@ -1208,8 +1194,6 @@ html.transition blockquote {
     animation-iteration-count: 1 !important;
   }
 
-  .post-list-item:hover > a,
-  .post-list-item:focus-within > a,
   .site-brand:hover .site-brand__mark,
   .site-brand:focus-visible .site-brand__mark,
   .theme-toggle:hover {
