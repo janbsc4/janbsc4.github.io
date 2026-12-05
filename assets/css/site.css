@@ -1168,11 +1168,23 @@ html[data-page-transition]::view-transition-new(root) {
 
 /* On touch screens the spread starts a beat after the tap, once the page has
    loaded, which feels late under a finger. Visits there swap in place; the
-   theme change, which is immediate, keeps its spread. */
+   theme change, which is immediate, keeps its spread. Swapping in place means
+   showing the new view unmasked at once and ending the transition there:
+   otherwise the browser's own resize of the root group keeps it running with
+   the new page masked away, and the canvas shows wherever the old snapshot
+   does not reach, such as when a phone's toolbars resize the viewport. */
 @media (hover: none) {
-  html:not([data-page-transition="theme"])::view-transition-old(root),
+  html:not([data-page-transition="theme"])::view-transition-group(root),
   html:not([data-page-transition="theme"])::view-transition-new(root) {
     animation: none;
+  }
+
+  html:not([data-page-transition="theme"])::view-transition-old(root) {
+    display: none;
+  }
+
+  html:not([data-page-transition="theme"])::view-transition-new(root) {
+    mask-image: none;
   }
 }
 
