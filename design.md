@@ -28,7 +28,7 @@ Use semantic CSS tokens in components.
 | Token | Light | Dark |
 | --- | --- | --- |
 | Canvas | `#f2a17d` | `#1b1619` |
-| Surface | `#fff8ec` | `#231d21` |
+| Surface | `#fffcf8` | `#231d21` |
 | Muted surface | `#f7e7d5` | `#33292f` |
 | Ink | `#302820` | `#f7ecdb` |
 | Muted ink | `#75604d` | `#cdbaa8` |
