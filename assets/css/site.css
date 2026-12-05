@@ -1082,28 +1082,34 @@ ul.horizontal-list li a {
   display: none !important;
 }
 
-/* The new page spreads out from the clicked link like ink in water, its edge
-   softening as it grows, while the old page dims and sinks back. Coordinates
-   come from turbo-config.js. */
+/* The new page, or the new theme, spreads out from the clicked link or toggle
+   like ink in water, its edge softening as it grows, while the old view dims
+   and sinks back. Coordinates come from turbo-config.js. */
 @property --page-bubble-radius {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-html[data-page-transition="bubble"]::view-transition-old(root),
-html[data-page-transition="bubble"]::view-transition-new(root) {
+html[data-page-transition]::view-transition-old(root),
+html[data-page-transition]::view-transition-new(root) {
   animation-duration: 460ms;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   animation-fill-mode: both;
 }
 
-html[data-page-transition="bubble"]::view-transition-old(root) {
+/* A theme change keeps the layout, so the old view stays put to keep text
+   from doubling up inside the soft edge. */
+html[data-page-transition="theme"]::view-transition-old(root) {
+  animation-name: none;
+}
+
+html[data-page-transition="visit"]::view-transition-old(root) {
   transform-origin: var(--page-transition-x) var(--page-transition-y);
   animation-name: page-recede;
 }
 
-html[data-page-transition="bubble"]::view-transition-new(root) {
+html[data-page-transition]::view-transition-new(root) {
   mask-image: radial-gradient(
     circle at var(--page-transition-x) var(--page-transition-y),
     #000 calc(var(--page-bubble-radius) * 0.75),

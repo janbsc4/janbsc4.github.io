@@ -45,18 +45,30 @@ function initializeTheme() {
     const currentTheme = htmlElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
 
+    const applyTheme = () => {
+      htmlElement.setAttribute('data-theme', newTheme);
+      try {
+        localStorage.setItem('theme', newTheme);
+      } catch {}
+
+      updateMetaThemeColor(newTheme);
+      updateToggleState(button, newTheme);
+    };
+
+    // The new theme spreads from the toggle like a page visit does. Without
+    // view transitions, or under reduced motion, colours fade in place.
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !prefersReducedMotion) {
+      setTransitionOrigin(centreOf(button), 'theme');
+      document.startViewTransition(applyTheme);
+      return;
+    }
+
     htmlElement.classList.add('transition');
     setTimeout(() => {
       htmlElement.classList.remove('transition');
     }, 240);
-
-    htmlElement.setAttribute('data-theme', newTheme);
-    try {
-      localStorage.setItem('theme', newTheme);
-    } catch {}
-
-    updateMetaThemeColor(newTheme);
-    updateToggleState(button, newTheme);
+    applyTheme();
   });
 }
 
@@ -162,23 +174,14 @@ document.addEventListener('click', handleCodeCopy);
 // a click, such as back and forward, keep the browser's default crossfade.
 let pendingTransitionOrigin = null;
 
-function rememberTransitionOrigin(event) {
-  const { originalEvent } = event.detail;
-
-  // Keyboard activation reports no pointer position, so use the link itself.
-  if (originalEvent.detail > 0) {
-    pendingTransitionOrigin = { x: originalEvent.clientX, y: originalEvent.clientY };
-    return;
-  }
-
-  const rect = event.target.getBoundingClientRect();
-  pendingTransitionOrigin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+function centreOf(element) {
+  const rect = element.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
 
-function preparePageTransition(event) {
+// kind is 'visit' or 'theme'; site.css only sinks the old view on visits.
+function setTransitionOrigin(origin, kind = 'visit') {
   const root = document.documentElement;
-  const origin = event.detail.action === 'restore' ? null : pendingTransitionOrigin;
-  pendingTransitionOrigin = null;
 
   if (!origin) {
     delete root.dataset.pageTransition;
@@ -193,7 +196,21 @@ function preparePageTransition(event) {
   root.style.setProperty('--page-transition-x', `${origin.x}px`);
   root.style.setProperty('--page-transition-y', `${origin.y}px`);
   root.style.setProperty('--page-transition-radius', `${radius}px`);
-  root.dataset.pageTransition = 'bubble';
+  root.dataset.pageTransition = kind;
+}
+
+function rememberTransitionOrigin(event) {
+  const { originalEvent } = event.detail;
+
+  // Keyboard activation reports no pointer position, so use the link itself.
+  pendingTransitionOrigin = originalEvent.detail > 0
+    ? { x: originalEvent.clientX, y: originalEvent.clientY }
+    : centreOf(event.target);
+}
+
+function preparePageTransition(event) {
+  setTransitionOrigin(event.detail.action === 'restore' ? null : pendingTransitionOrigin);
+  pendingTransitionOrigin = null;
 }
 
 document.addEventListener('turbo:click', rememberTransitionOrigin);
