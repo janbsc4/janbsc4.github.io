@@ -60,7 +60,9 @@ function initializeTheme() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (document.startViewTransition && !prefersReducedMotion) {
       setTransitionOrigin(centreOf(button), 'theme');
-      document.startViewTransition(applyTheme);
+      document.startViewTransition(applyTheme).finished.finally(() => {
+        setTransitionOrigin(null);
+      });
       return;
     }
 

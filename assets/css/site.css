@@ -1127,6 +1127,12 @@ html[data-page-transition]::view-transition-new(root) {
   animation-fill-mode: both;
 }
 
+/* The theme spread repaints everything at once, so links' own colour fades
+   would play a second, slower change inside it. */
+html[data-page-transition="theme"] * {
+  transition: none !important;
+}
+
 /* A theme change keeps the layout, so the old view stays put to keep text
    from doubling up inside the soft edge. */
 html[data-page-transition="theme"]::view-transition-old(root) {
