@@ -4,7 +4,7 @@ This maintenance reference is excluded from the published site. The canonical im
 
 ## Direction: Salmon Notebook
 
-A warm orange-salmon surround frames cream paper. The typography takes its cue from Edmund’s default editor face, Iowan Old Style: upright, familiar, and comfortable for sustained reading. Modest headings, fine warm rules, and the existing frog mark give the site character. Content, navigation, section order, and page templates remain unchanged.
+A sheet of cream paper floats on a grainy salmon-to-violet dusk. The typography takes its cue from Edmund’s default editor face, Iowan Old Style: upright, familiar, and comfortable for sustained reading. Modest headings, fine warm rules, and the existing frog mark give the site character. Content, navigation, section order, and page templates remain unchanged.
 
 ## Typography
 
@@ -27,17 +27,24 @@ Use semantic CSS tokens in components.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| Canvas | `#f2a17d` | `#191612` |
-| Surface | `#fff8ec` | `#24201a` |
-| Muted surface | `#f7e7d5` | `#332a21` |
+| Canvas | `#f2a17d` | `#1b1619` |
+| Surface | `#fff8ec` | `#231d21` |
+| Muted surface | `#f7e7d5` | `#33292f` |
 | Ink | `#302820` | `#f7ecdb` |
-| Muted ink | `#75604d` | `#cbbb9f` |
+| Muted ink | `#75604d` | `#cdbaa8` |
 | Accent / personal-name links | `#984423` | `#f3ab80` |
-| Rule | `#d7bba0` | `#66503d` |
-| Focus | `#0c5a52` | `#73d1c1` |
-| Media | `#f0deca` | `#1c1813` |
+| Violet accent | `#5f4c86` | `#c3aeea` |
+| Rule | `#d7bba0` | `#5e4851` |
+| Focus | `#5f4c86` | `#c3aeea` |
+| Media | `#f0deca` | `#1d181b` |
+
+The dark paper is plum-tinted so it sits on the aubergine backdrop. The violet accent is borrowed from the backdrop's corners and is used sparingly: eyebrows, post-kind labels, the focus ring, and as the far end of two-stop accent gradients (the current-page nav underline and the blockquote rule). Body links stay rust.
 
 Canvas values must stay synchronized in the pre-paint script, runtime theme code, and web manifest. Theme selection continues to follow the operating system unless the reader selects a preference.
+
+## Paper
+
+The shell has no outline. A ribbon (`--ribbon`) in the backdrop's colours runs along its top edge: `4px` on desktop, `6px` at `760px` and below, where it is the only trace of the backdrop. Above `760px` the paper carries one soft violet-tinted shadow (`--paper-shadow`) so it lifts off the gradient; this is the site's only shadow. Print drops both.
 
 ## Background
 
@@ -57,13 +64,13 @@ The standard shell remains `960px`; photo essays retain the `1320px` wide shell 
 
 Post indexes retain a `9rem` metadata column and flexible title column. Read next retains its three-column desktop arrangement and existing recommendation behavior. About, portfolio, archive, offline, error, and photo-essay pages keep their established structure.
 
-At `760px` and below, the outer padding disappears, a `6px` canvas-colored top edge remains, the written brand hides, and existing lists and figure layouts stack. At `480px`, header spacing tightens and secondary metadata adapts. Keep article text comfortably sized and let code and tables scroll horizontally.
+At `760px` and below, the outer padding disappears, the ribbon thickens to `6px`, the written brand hides, and existing lists and figure layouts stack. At `480px`, header spacing tightens and secondary metadata adapts. Keep article text comfortably sized and let code and tables scroll horizontally.
 
 ## Accessibility, performance, and behavior
 
 Preserve semantic landmarks, the skip link, keyboard focus outlines, current-page navigation, meaningful labels, and responsive media. Links remain underlined. Hover behavior has keyboard equivalents. Pages and the masthead remain still on load and navigation. There are no click animations or page-entry animations. Existing reduced-motion handling, Turbo navigation, theme switching, copy controls, and offline support remain in place.
 
-Core reading and navigation must work without JavaScript. Reuse existing assets and avoid additional font downloads, decorative imagery, cards, shadows, or new dependencies. Print continues to remove navigation and page chrome and render a narrow reading column.
+Core reading and navigation must work without JavaScript. Reuse existing assets and avoid additional font downloads, decorative imagery, cards, further shadows, or new dependencies. Print continues to remove navigation and page chrome and render a narrow reading column.
 
 ## Validation
 

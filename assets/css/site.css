@@ -31,23 +31,29 @@
   --light-ink: #302820;
   --light-ink-muted: #75604d;
   --light-accent: #984423;
+  --light-accent-violet: #5f4c86;
   --light-person-name: #984423;
   --light-selection: #f8d98c;
   --light-rule: #d7bba0;
-  --light-focus: #0c5a52;
+  --light-focus: #5f4c86;
   --light-media: #f0deca;
+  --light-ribbon: linear-gradient(90deg, #c45a3e, #e9806f 22%, #f0b45c 46%, #e9806f 62%, #a98bc9 82%, #5f4c86);
+  --light-paper-shadow: 0 0 0 1px rgb(95 76 134 / 0.1), 0 28px 64px -32px rgb(63 40 98 / 0.55);
 
-  --dark-canvas: #191612;
-  --dark-surface: #24201a;
-  --dark-surface-muted: #332a21;
+  --dark-canvas: #1b1619;
+  --dark-surface: #231d21;
+  --dark-surface-muted: #33292f;
   --dark-ink: #f7ecdb;
-  --dark-ink-muted: #cbbb9f;
+  --dark-ink-muted: #cdbaa8;
   --dark-accent: #f3ab80;
+  --dark-accent-violet: #c3aeea;
   --dark-person-name: #f3ab80;
   --dark-selection: #6b5221;
-  --dark-rule: #66503d;
-  --dark-focus: #73d1c1;
-  --dark-media: #1c1813;
+  --dark-rule: #5e4851;
+  --dark-focus: #c3aeea;
+  --dark-media: #1d181b;
+  --dark-ribbon: linear-gradient(90deg, #a2553f, #c26b52 24%, #c9925a 46%, #a2553f 64%, #7a62a8 84%, #54417c);
+  --dark-paper-shadow: 0 0 0 1px rgb(195 174 234 / 0.08), 0 28px 64px -28px rgb(10 6 20 / 0.8);
 
   /* Keep canvas colors synchronized with the pre-paint and runtime theme scripts. */
 }
@@ -61,11 +67,14 @@ html[data-theme="auto"] {
   --ink: var(--light-ink);
   --ink-muted: var(--light-ink-muted);
   --accent: var(--light-accent);
+  --accent-violet: var(--light-accent-violet);
   --person-name: var(--light-person-name);
   --selection: var(--light-selection);
   --rule: var(--light-rule);
   --focus: var(--light-focus);
   --media: var(--light-media);
+  --ribbon: var(--light-ribbon);
+  --paper-shadow: var(--light-paper-shadow);
   --canvas-texture: url("../backgrounds/salmon-grain-v3.webp");
   --canvas-grain: url("../backgrounds/grain-v2.webp");
   --canvas-grain-size: 128px;
@@ -79,11 +88,14 @@ html[data-theme="dark"] {
   --ink: var(--dark-ink);
   --ink-muted: var(--dark-ink-muted);
   --accent: var(--dark-accent);
+  --accent-violet: var(--dark-accent-violet);
   --person-name: var(--dark-person-name);
   --selection: var(--dark-selection);
   --rule: var(--dark-rule);
   --focus: var(--dark-focus);
   --media: var(--dark-media);
+  --ribbon: var(--dark-ribbon);
+  --paper-shadow: var(--dark-paper-shadow);
   --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
   --canvas-grain: url("../backgrounds/grain-v2.webp");
   --canvas-grain-size: 128px;
@@ -98,11 +110,14 @@ html[data-theme="dark"] {
     --ink: var(--dark-ink);
     --ink-muted: var(--dark-ink-muted);
     --accent: var(--dark-accent);
+    --accent-violet: var(--dark-accent-violet);
     --person-name: var(--dark-person-name);
     --selection: var(--dark-selection);
     --rule: var(--dark-rule);
     --focus: var(--dark-focus);
     --media: var(--dark-media);
+    --ribbon: var(--dark-ribbon);
+    --paper-shadow: var(--dark-paper-shadow);
     --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
     --canvas-grain: url("../backgrounds/grain-v2.webp");
     --canvas-grain-size: 128px;
@@ -168,11 +183,20 @@ body {
 }
 
 .site-shell {
+  --ribbon-height: 4px;
   width: 100%;
   min-height: calc(100vh - clamp(2rem, 6vw, 5.5rem));
   margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  /* A ribbon in the backdrop's colours runs along the top edge of the paper,
+     so phones, which skip the backdrop image, still get its palette. */
+  border-top: var(--ribbon-height) solid transparent;
+  background: var(--ribbon) top / 100% var(--ribbon-height) no-repeat border-box, var(--surface);
+}
+
+@media screen and (min-width: 761px) {
+  .site-shell {
+    box-shadow: var(--paper-shadow);
+  }
 }
 
 .site-shell--standard {
@@ -388,7 +412,7 @@ mark,
   left: 0;
   height: 2px;
   content: "";
-  background: currentColor;
+  background: linear-gradient(90deg, var(--accent), var(--accent-violet));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 180ms var(--ease-out);
@@ -463,7 +487,7 @@ html[data-theme="dark"] .theme-toggle__rays {
 
 .eyebrow {
   margin-bottom: 1.25rem;
-  color: var(--accent);
+  color: var(--accent-violet);
   font: 650 0.72rem/1.3 var(--font-ui);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -558,7 +582,7 @@ html[data-theme="dark"] .theme-toggle__rays {
   margin-left: 0.7em;
   padding-left: 0.7em;
   border-left: 1px solid var(--rule);
-  color: var(--accent);
+  color: var(--accent-violet);
   font: 650 0.62rem/1.35 var(--font-ui);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -655,6 +679,7 @@ blockquote {
   margin: 2.25rem 0;
   padding: 0.25rem 0 0.25rem clamp(1.25rem, 4vw, 2rem);
   border-left: 3px solid var(--accent);
+  border-image: linear-gradient(var(--accent), var(--accent-violet)) 1;
   color: var(--ink-muted);
   font-size: 1.05em;
   font-style: normal;
@@ -1072,9 +1097,8 @@ html.transition blockquote {
   }
 
   .site-shell {
+    --ribbon-height: 6px;
     min-height: 100vh;
-    border-width: 0;
-    border-top: 6px solid var(--canvas);
   }
 
   .site-header {
@@ -1214,6 +1238,7 @@ html.transition blockquote {
   .site-shell {
     max-width: none;
     border: 0;
+    background: none;
   }
 
   .site-header,
