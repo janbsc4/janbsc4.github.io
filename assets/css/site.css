@@ -66,6 +66,9 @@ html[data-theme="auto"] {
   --rule: var(--light-rule);
   --focus: var(--light-focus);
   --media: var(--light-media);
+  --canvas-texture: url("../backgrounds/salmon-grain-v3.webp");
+  --canvas-grain: url("../backgrounds/grain-v2.webp");
+  --canvas-grain-size: 128px;
 }
 
 html[data-theme="dark"] {
@@ -81,6 +84,9 @@ html[data-theme="dark"] {
   --rule: var(--dark-rule);
   --focus: var(--dark-focus);
   --media: var(--dark-media);
+  --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
+  --canvas-grain: url("../backgrounds/grain-v2.webp");
+  --canvas-grain-size: 128px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -97,6 +103,9 @@ html[data-theme="dark"] {
     --rule: var(--dark-rule);
     --focus: var(--dark-focus);
     --media: var(--dark-media);
+    --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
+    --canvas-grain: url("../backgrounds/grain-v2.webp");
+    --canvas-grain-size: 128px;
   }
 }
 
@@ -122,6 +131,35 @@ body {
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* The grainy backdrop sits on a fixed layer because iOS ignores
+   background-attachment: fixed. The flat canvas color shows while it loads,
+   on phones, and in print. */
+@media screen and (min-width: 761px) {
+  body {
+    background: transparent;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: var(--canvas-texture) center / cover no-repeat;
+  }
+
+  /* The grain tile is opaque mid-grey noise, so it is only drawn where it can
+     be overlay-blended; elsewhere it would hide the gradient. */
+  @supports (background-blend-mode: overlay) {
+    body::before {
+      background-image: var(--canvas-grain), var(--canvas-texture);
+      background-position: 0 0, center;
+      background-size: var(--canvas-grain-size), cover;
+      background-repeat: repeat, no-repeat;
+      background-blend-mode: overlay, normal;
+    }
+  }
 }
 
 ::selection {
