@@ -202,36 +202,6 @@ body {
      so phones, which skip the backdrop image, still get its palette. */
   border-top: var(--ribbon-height) solid transparent;
   background: var(--ribbon) top / 100% var(--ribbon-height) no-repeat border-box, var(--surface);
-  /* Lets the link bloom sit on the paper but beneath its text. */
-  isolation: isolate;
-}
-
-/* Under a mouse, a soft bloom of the link colour gathers beneath a hovered
-   link and trails the pointer; a click then spreads the next page from that
-   spot. turbo-config.js adds the element, moves it, and sets its size. */
-.link-bloom {
-  position: fixed;
-  z-index: -1;
-  top: calc(var(--bloom-size, 4rem) / -2);
-  left: calc(var(--bloom-size, 4rem) / -2);
-  width: var(--bloom-size, 4rem);
-  height: var(--bloom-size, 4rem);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--accent) 22%, transparent) 25%,
-    transparent
-  );
-  pointer-events: none;
-  scale: 0;
-  transition: scale 360ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.link-bloom.is-visible {
-  scale: 1;
-  transition:
-    scale 360ms cubic-bezier(0.32, 0.72, 0, 1),
-    translate 140ms ease-out;
 }
 
 @media screen and (min-width: 761px) {
@@ -1322,8 +1292,7 @@ html.transition blockquote {
   .site-header,
   .site-footer,
   .theme-toggle,
-  .skip-link,
-  .link-bloom {
+  .skip-link {
     display: none;
   }
 

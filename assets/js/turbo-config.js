@@ -169,61 +169,6 @@ function initializeCodeCopy() {
 // copy clicks from the persistent document so restored buttons keep working.
 document.addEventListener('click', handleCodeCopy);
 
-// A soft bloom gathers under a hovered link and trails the mouse (see
-// site.css). It lives in the shell, so each rendered page gets its own.
-let linkBloom = null;
-let bloomedLink = null;
-
-function initializeLinkBloom() {
-  const shell = document.querySelector('.site-shell');
-  if (!shell) return;
-
-  linkBloom = shell.querySelector('.link-bloom');
-  if (linkBloom) return;
-
-  linkBloom = document.createElement('div');
-  linkBloom.className = 'link-bloom';
-  linkBloom.setAttribute('aria-hidden', 'true');
-  shell.prepend(linkBloom);
-}
-
-function showLinkBloom(link, x, y) {
-  if (!linkBloom) return;
-
-  if (link !== bloomedLink) {
-    bloomedLink = link;
-    if (link) {
-      const fontSize = parseFloat(getComputedStyle(link).fontSize);
-      linkBloom.style.setProperty('--bloom-size', `${Math.max(fontSize * 3.6, 64)}px`);
-    }
-  }
-
-  if (!link) {
-    linkBloom.classList.remove('is-visible');
-    return;
-  }
-
-  linkBloom.style.translate = `${x}px ${y}px`;
-  if (linkBloom.classList.contains('is-visible')) return;
-
-  // Settle at the pointer before trailing starts, so it never slides in.
-  linkBloom.getBoundingClientRect();
-  linkBloom.classList.add('is-visible');
-}
-
-function trackLinkBloom(event) {
-  if (event.pointerType !== 'mouse') return;
-  showLinkBloom(event.target.closest?.('a[href]'), event.clientX, event.clientY);
-}
-
-document.addEventListener('pointermove', trackLinkBloom, { passive: true });
-document.documentElement.addEventListener('pointerleave', () => showLinkBloom(null));
-// Pages restored from Turbo's cache carry the bloom as it was when they were
-// left; hide it there, and keep the outgoing page's bloom for the transition.
-document.addEventListener('turbo:before-render', (event) => {
-  event.detail.newBody.querySelector('.link-bloom')?.classList.remove('is-visible');
-});
-
 // The next page grows out of the clicked link as a bubble. Turbo wraps the
 // render in a view transition (skipped under reduced motion); visits without
 // a click, such as back and forward, keep the browser's default crossfade.
@@ -282,7 +227,6 @@ function initializePage() {
   initializedBody = document.body;
 
   initializeTheme();
-  initializeLinkBloom();
   initializeAnalytics();
   initializeCodeCopy();
 }
