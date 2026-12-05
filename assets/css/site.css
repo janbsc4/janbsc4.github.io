@@ -85,7 +85,7 @@ html[data-theme="auto"] {
   --ribbon: var(--light-ribbon);
   --paper-shadow: var(--light-paper-shadow);
   --canvas-texture: url("../backgrounds/salmon-grain-v3.webp");
-  --canvas-grain: url("../backgrounds/grain-v2.webp");
+  --canvas-grain: url("../backgrounds/grain-v4.webp");
   --canvas-grain-size: 128px;
 }
 
@@ -109,7 +109,7 @@ html[data-theme="dark"] {
   --ribbon: var(--dark-ribbon);
   --paper-shadow: var(--dark-paper-shadow);
   --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
-  --canvas-grain: url("../backgrounds/grain-v2.webp");
+  --canvas-grain: url("../backgrounds/grain-v4.webp");
   --canvas-grain-size: 128px;
 }
 
@@ -134,7 +134,7 @@ html[data-theme="dark"] {
     --ribbon: var(--dark-ribbon);
     --paper-shadow: var(--dark-paper-shadow);
     --canvas-texture: url("../backgrounds/salmon-grain-v3-dark.webp");
-    --canvas-grain: url("../backgrounds/grain-v2.webp");
+    --canvas-grain: url("../backgrounds/grain-v4.webp");
     --canvas-grain-size: 128px;
   }
 }
