@@ -8,7 +8,7 @@ A sheet of cream paper floats on a grainy salmon-to-violet dusk. The typography 
 
 ## Typography
 
-- Editorial stack: `"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif`. Iowan is used where installed; other platforms use the local fallbacks. No proprietary font files are distributed.
+- Editorial stack: `"Iowan Old Style", "Newsreader", Georgia, serif`. Iowan is used where installed (Apple devices). Everywhere else the self-hosted Newsreader variable font takes over, at `size-adjust: 106%` to match Iowan's apparent size; it is not preloaded, so Apple devices never download it. No proprietary font files are distributed.
 - Interface: self-hosted Inter, with system sans-serif fallbacks. Its preload is retained.
 - Code and dates: self-hosted Roboto Mono, with system monospace fallbacks.
 - Body: `clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)`, line height `1.7`, article measure capped at `66ch`.
@@ -19,7 +19,6 @@ A sheet of cream paper floats on a grainy salmon-to-violet dusk. The typography 
 - Home introduction: `clamp(1.2rem, 2.4vw, 1.4rem)`, line height `1.6`, capped at `43ch`.
 - Body paragraphs have no decorative drop caps. Quotations use upright text at `1.05em`, line height `1.65`, and a `3px` accent rule.
 
-The Newsreader font files remain available in the repository, but this design does not load or preload them.
 
 ## Palette
 
