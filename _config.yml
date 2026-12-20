@@ -30,6 +30,8 @@ exclude:
   - bin
   - Gemfile
   - Gemfile.lock
+  - LICENSE.txt
+  - mise.toml
   - README.md
   - test
   # The CV is built only through curriculum/cv with curriculum/config.yml.

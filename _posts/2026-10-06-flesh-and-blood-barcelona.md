@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Flesh and Blood en Barcelona / Flesh and Blood in Barcelona"
+description: "Dónde jugar a Flesh and Blood en Barcelona: los grupos de WhatsApp de las tiendas e Infernal Forge. Where to play Flesh and Blood in Barcelona."
 permalink: /flesh-and-blood-barcelona
 categories: [hidden]
 sitemap: false

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "What if AGI is already here"
+description: "Pascio asks whether AGI is already here, not as one model but as a pattern that emerges from half a trillion agents, with effects you can measure and no location."
 ---
 
 > What if the very intelligence (if that’s even the right word for it), is a statistical regularity that emerges from the interactions of half a trillion agent instances spread across every cloud, every device, every API, every embedded copilot in every appliance, every browser extension, every IDE plugin, every voice assistant, every robot, every car.
