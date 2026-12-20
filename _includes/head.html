@@ -36,7 +36,7 @@
   </script>
 
   <!-- Preload the self-hosted interface font; editorial type uses local fonts. -->
-  <link rel="preload" href="{{ '/assets/fonts/Inter/inter-latin-ext-variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/Inter/inter-latin-variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
   <link rel="canonical" href="{{ canonical_url | escape }}">
 
@@ -119,9 +119,9 @@
   }
 </script>
 
-  <!-- Turbo Drive; renders inside a view transition styled in site.css. -->
+  <!-- Self-hosted Turbo Drive; renders inside a view transition styled in site.css. -->
   <meta name="view-transition" content="same-origin">
-  <script src="https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.23/dist/turbo.es2017-umd.min.js" integrity="sha384-5I0KXBA3lsT+2m9ls4kWorLwXbFqdQXAfPfVbhLj/lxCq0zdcvpeCwr7xwCW5jqx" crossorigin="anonymous"></script>
+  <script src="{{ '/assets/js/turbo-8.0.23.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/turbo-config.js' | relative_url }}" defer></script>
 
   <!-- GoatCounter page views are counted from turbo:load in turbo-config.js. -->

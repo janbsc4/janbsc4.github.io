@@ -1,19 +1,23 @@
 /* Salmon Notebook — hand-maintained shared site system */
 
+/* Both faces are subset to Latin, Latin Extended-A and common punctuation;
+   characters outside unicode-range fall back to system fonts. */
 @font-face {
   font-family: "Inter";
-  src: url("../fonts/Inter/inter-latin-ext-variable.woff2") format("woff2");
+  src: url("../fonts/Inter/inter-latin-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-017F, U+0218-021B, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+FEFF, U+FFFD;
 }
 
 @font-face {
   font-family: "Roboto Mono";
-  src: url("../fonts/Roboto_Mono/roboto-mono-latin-ext-variable.woff2") format("woff2");
+  src: url("../fonts/Roboto_Mono/roboto-mono-latin-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
+  unicode-range: U+0000-017F, U+0218-021B, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -977,8 +981,10 @@ li code {
   border-top: 1px solid var(--rule);
 }
 
+/* The post header's rule already separates the first item. */
 .portfolio-item:first-child {
-  margin-top: 1rem;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .portfolio-item img {
