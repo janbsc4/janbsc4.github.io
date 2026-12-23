@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "What if AGI is already here"
+title: "What If AGI Is Already Here"
 description: "Pascio asks whether AGI is already here, not as one model but as a pattern that emerges from half a trillion agents, with effects you can measure and no location."
 ---
 

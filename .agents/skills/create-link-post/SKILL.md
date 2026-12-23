@@ -21,7 +21,7 @@ Use details already present in the request. Ask a concise clarification for each
 
 1. Check the working tree.
 2. Retrieve the source and preserve the selected quotation exactly. Confirm the source title and use it as the post title unless the user provides another title.
-   Capitalize blog post titles in title case, even when the source uses sentence case: "We Are Entering the Software Singularity".
+   Capitalize English blog post titles in title case, even when the source uses sentence case: "We Are Entering the Software Singularity". Capitalize the first and last words and all others, including short verbs ("Is", "Are"), "If", and both parts of hyphenated words. Keep articles, prepositions, and "and", "but", "or" lowercase. Titles in other languages follow that language's own capitalization.
 3. Create the dated post with exactly this front matter:
 
    ```markdown
