@@ -5,10 +5,11 @@ description: "Projects Jan Balanyà Scholl has designed and built: a Chinese-lea
 ---
 
 <div class="portfolio-item">
-	<img src="{{ '/assets/images/portfolio/haoly.webp' | relative_url }}" alt="" width="96" height="96">
+	<img src="{{ '/assets/images/portfolio/haoly.svg' | relative_url }}" alt="" width="96" height="96">
 	<div class="content">
 		<h2><a href="https://haoly.app/">Haoly</a></h2>
-		<p>A Chinese-learning app I <a href="{{ '/i-directed-app' | relative_url }}">built around my weekly in-person class</a>. Students can study custom flashcards and card packs, and their progress carries over between sessions. The class still drives what I build next.</p>
+		<p>A free Chinese-learning app I <a href="{{ '/i-directed-app' | relative_url }}">built around my weekly in-person class</a>. The flashcards started with my class notes and now cover every word in HSK 1 and 2. There are also listening drills and Léi, an AI conversation partner who corrects your sentences. If you sign in, your progress syncs between devices.</p>
+		<p>Haoly runs in the browser, and there is now a <a href="https://haoly.app/en/mac/">Mac app in beta</a>. It needs macOS 26 or later.</p>
 	</div>
 </div>
 
