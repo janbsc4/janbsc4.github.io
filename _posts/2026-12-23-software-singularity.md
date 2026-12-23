@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "We are entering the software singularity"
+title: "We Are Entering the Software Singularity"
 description: "Boris Cherny on the software singularity: teams of one or two people now build programming languages, browsers, and operating systems."
 ---
 
